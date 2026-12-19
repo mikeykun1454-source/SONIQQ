@@ -26,13 +26,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK Platform 35 & Build-Tools
+      - name: Configure pre-installed Android SDK (Platform 35 & Build-Tools)
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          set +o pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Using ANDROID_HOME=$SDK_ROOT"
+          if [ ! -d "$SDK_ROOT" ]; then
+            echo "::error::Android SDK directory not found at $SDK_ROOT"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER=$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager 2>/dev/null | head -n 1 || echo "$SDK_ROOT/tools/bin/sdkmanager")
+          echo "Using sdkmanager=$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -84,10 +93,8 @@ jobs:
           if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
             echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > app/soniq-release.jks
             echo "has_signing=true" >> "$GITHUB_OUTPUT"
-            echo "Release keystore configured; Release APK will be built."
           else
             echo "has_signing=false" >> "$GITHUB_OUTPUT"
-            echo "No RELEASE_KEYSTORE_BASE64 secret found; skipping Release APK."
           fi
 
       - name: Build Signed Release APK
