@@ -1,0 +1,6 @@
+{
+  "name": "SONIQ Android Project",
+  "description": "Complete Native Android Kotlin music player project package, source explorer, GitHub Actions APK workflow, and downloadable ZIP archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

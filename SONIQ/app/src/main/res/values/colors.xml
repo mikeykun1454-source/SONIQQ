@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="soniq_amoled">#FF040308</color>
+    <color name="soniq_midnight">#FF0D0A1A</color>
+    <color name="soniq_lavender">#FFB388FF</color>
+    <color name="soniq_blue">#FF7CB8FF</color>
+    <color name="soniq_snow">#FFF7F7FC</color>
+</resources>

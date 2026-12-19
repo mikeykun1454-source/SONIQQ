@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SONIQ</string>
+    <string name="tagline">Your Music. Your World.</string>
+    <string name="widget_name">SONIQ Mini Player</string>
+    <string name="notification_channel_playback">Music Playback</string>
+    <string name="notification_channel_playback_desc">Shows playback controls and current track information</string>
+    <string name="permission_audio_title">Access Your Music Library</string>
+    <string name="permission_audio_desc">SONIQ needs audio storage permission to scan and play songs stored on your device. No files are uploaded anywhere.</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="continue_listening">Continue Listening</string>
+    <string name="quick_access">Quick Access</string>
+    <string name="recently_played">Recently Played</string>
+    <string name="recently_added">Recently Added</string>
+    <string name="most_played">Most Played</string>
+    <string name="favorite_tracks">Favorite Tracks</string>
+    <string name="recommended_music">Recommended For You</string>
+    <string name="trending_online">Trending Online</string>
+    <string name="shortcut_search">Search Music</string>
+    <string name="shortcut_favorites">Favorites</string>
+</resources>

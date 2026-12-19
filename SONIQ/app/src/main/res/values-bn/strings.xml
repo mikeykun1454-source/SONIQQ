@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SONIQ</string>
+    <string name="tagline">আপনার সংগীত। আপনার জগৎ।</string>
+    <string name="widget_name">SONIQ মিনি প্লেয়ার</string>
+    <string name="notification_channel_playback">সংগীত প্লেব্যাক</string>
+    <string name="notification_channel_playback_desc">চলমান গান এবং প্লেব্যাক নিয়ন্ত্রণ দেখায়</string>
+    <string name="permission_audio_title">আপনার সংগীত লাইব্রেরিতে প্রবেশ করুন</string>
+    <string name="permission_audio_desc">আপনার ডিভাইসে থাকা গান স্ক্যান এবং চালানোর জন্য SONIQ-এর অডিও স্টোরেজ অনুমতি প্রয়োজন। কোনো ফাইল আপলোড করা হয় না।</string>
+    <string name="grant_permission">অনুমতি দিন</string>
+    <string name="continue_listening">শোনা চালিয়ে যান</string>
+    <string name="quick_access">দ্রুত প্রবেশ</string>
+    <string name="recently_played">সম্প্রতি শোনা</string>
+    <string name="recently_added">সম্প্রতি যুক্ত</string>
+    <string name="most_played">সবচেয়ে বেশি শোনা</string>
+    <string name="favorite_tracks">পছন্দের গান</string>
+    <string name="recommended_music">আপনার জন্য প্রস্তাবিত</string>
+    <string name="trending_online">অনলাইনে জনপ্রিয়</string>
+    <string name="shortcut_search">গান খুঁজুন</string>
+    <string name="shortcut_favorites">পছন্দসমূহ</string>
+</resources>
