@@ -68,7 +68,7 @@ class HomeViewModel @Inject constructor(
         _onlineNotice
     ) { local, playlists, trending, onlinePlaylists, notice ->
         val albums = musicRepository.deriveAlbums(local.all)
-        val recommended = (local.favorites + local.mostPlayed + local.added)
+        val recommended = (local.favs + local.most + local.added)
             .distinctBy { it.id }
             .take(12)
         HomeUiState(
