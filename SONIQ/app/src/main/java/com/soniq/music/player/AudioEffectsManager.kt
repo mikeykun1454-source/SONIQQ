@@ -53,13 +53,13 @@ class AudioEffectsManager @Inject constructor(
     val state: StateFlow<AudioEffectsState> = _state.asStateFlow()
 
     val builtInPresets: List<EqPreset> = listOf(
-        EqPreset("normal", "Normal", listOf(0, 0, 0, 0, 0), 0, 0),
-        EqPreset("bass", "Bass Boost", listOf(600, 450, 0, -50, 100), 650, 150),
-        EqPreset("rock", "Rock", listOf(450, 250, -100, 300, 500), 300, 250),
-        EqPreset("pop", "Pop", listOf(-100, 200, 450, 250, -50), 150, 200),
-        EqPreset("classical", "Classical", listOf(400, 250, -100, 300, 400), 100, 350),
-        EqPreset("jazz", "Jazz", listOf(350, 200, -150, 200, 450), 200, 300),
-        EqPreset("electronic", "Electronic", listOf(550, 300, -50, 350, 550), 600, 400)
+        EqPreset("normal", "Normal", listOf<Short>(0, 0, 0, 0, 0), 0, 0),
+        EqPreset("bass", "Bass Boost", listOf<Short>(600, 450, 0, -50, 100), 650, 150),
+        EqPreset("rock", "Rock", listOf<Short>(450, 250, -100, 300, 500), 300, 250),
+        EqPreset("pop", "Pop", listOf<Short>(-100, 200, 450, 250, -50), 150, 200),
+        EqPreset("classical", "Classical", listOf<Short>(400, 250, -100, 300, 400), 100, 350),
+        EqPreset("jazz", "Jazz", listOf<Short>(350, 200, -150, 200, 450), 200, 300),
+        EqPreset("electronic", "Electronic", listOf<Short>(550, 300, -50, 350, 550), 600, 400)
     )
 
     init {
@@ -237,13 +237,13 @@ class AudioEffectsManager @Inject constructor(
     }
 
     fun setBassBoost(strength: Short) {
-        val safe = strength.coerceIn(0, 1000)
+        val safe = strength.toInt().coerceIn(0, 1000).toShort()
         runCatching { bassBoost?.setStrength(safe) }
         _state.update { it.copy(bassBoostStrength = safe, activePresetName = "Custom") }
     }
 
     fun setVirtualizer(strength: Short) {
-        val safe = strength.coerceIn(0, 1000)
+        val safe = strength.toInt().coerceIn(0, 1000).toShort()
         runCatching { virtualizer?.setStrength(safe) }
         _state.update { it.copy(virtualizerStrength = safe, activePresetName = "Custom") }
     }
@@ -264,15 +264,15 @@ class AudioEffectsManager @Inject constructor(
             val minMb = eq.bandLevelRange[0]
             val maxMb = eq.bandLevelRange[1]
             val updated = currentBands.mapIndexed { idx, band ->
-                val rawLevel = preset.bandLevelsMb.getOrElse(idx) { 0 }
+                val rawLevel = preset.bandLevelsMb.getOrElse(idx) { 0.toShort() }
                 val safeLevel = rawLevel.coerceIn(minMb, maxMb)
                 runCatching { eq.setBandLevel(band.index, safeLevel) }
                 band.copy(currentLevelMb = safeLevel)
             }
             _state.update { it.copy(bands = updated) }
         }
-        val safeBass = preset.bassBoostStrength.coerceIn(0, 1000)
-        val safeVirt = preset.virtualizerStrength.coerceIn(0, 1000)
+        val safeBass = preset.bassBoostStrength.toInt().coerceIn(0, 1000).toShort()
+        val safeVirt = preset.virtualizerStrength.toInt().coerceIn(0, 1000).toShort()
         runCatching { bassBoost?.setStrength(safeBass) }
         runCatching { virtualizer?.setStrength(safeVirt) }
         _state.update {
